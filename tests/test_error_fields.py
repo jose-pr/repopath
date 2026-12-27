@@ -50,6 +50,7 @@ def test_a_request_with_no_answer(flavor, kind, failure, error_class, number):
 
 @pytest.mark.parametrize("scheme", ["github", "gitlab", "gitea"])
 def test_the_userinfo_of_a_uri_is_not_in_the_error(scheme):
+    pytest.importorskip("uripath")
     uri = pytest.importorskip("repopath.uri")
     transport = FakeTransport()
     transport.fail = ConnectionRefusedError(errno.ECONNREFUSED, "refused")
