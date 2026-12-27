@@ -717,8 +717,8 @@ _URI_REPO = "tests/test_uri_repo.py"
 mutant(
     "gitea-uri-shows-the-token",
     "uri.py",
-    '    if isinstance(table, frozenset) and "gitea" not in table:\n',
-    "    if False:\n",
+    "    _SECRET_USERINFO = True\n",
+    "    _SECRET_USERINFO = False\n",
     f"{_URI_REPO}::test_the_token_is_the_password_or_else_the_bare_user_and_is_never_shown",
     "the token in the user slot of a gitea: URI is shown by str(), repr() and every message",
 )
