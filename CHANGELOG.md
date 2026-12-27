@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The `TimeoutError` and `ConnectionError` of a request that got no answer carry
+  `errno`, `strerror` and `filename`**, where all three were `None`: the number is the
+  transport's (`ETIMEDOUT` for a timeout and `ECONNABORTED` for a connection failure when
+  it states none) and `filename` is the path as `str()` shows it. The types are the same;
+  `str(error)` is now the `[Errno N] message: 'path'` form, and `error.args[0]` is the
+  number, not the message.
+
 ## [0.1.1] - 2026-10-17
 
 ### Added

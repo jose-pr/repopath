@@ -106,10 +106,16 @@ def translate_repo_errors(path):
             message = f"HTTP Error {status} {reason}".rstrip()
             raise OSError(_errno.EIO, message, str(path)) from None
     except TimeoutError as e:
-        raise TimeoutError(f"Timeout for {path} ({type(e).__name__})") from None
+        raise TimeoutError(
+            e.errno or _errno.ETIMEDOUT,
+            f"Timeout for {path} ({type(e).__name__})",
+            str(path),
+        ) from None
     except ConnectionError as e:
         raise ConnectionError(
-            f"Connection error for {path} ({type(e).__name__})"
+            e.errno or _errno.ECONNABORTED,
+            f"Connection error for {path} ({type(e).__name__})",
+            str(path),
         ) from None
 
 

@@ -326,7 +326,7 @@ Every failure is the `OSError` `pathlib` raises for the same condition:
 | a reply that is not the documented shape (a page of a proxy, `null`, an array where an object belongs, a truncated body, a size that is not a number) | `BadReplyError`, an `OSError(EIO)` naming the path; `exists()` is `False` |
 | a JSON reply over `pathapi.http.MAX_REPLY_BYTES` | `OSError(EFBIG)` |
 | a path that is a file where a directory is needed, or the reverse | `NotADirectoryError`, `IsADirectoryError` |
-| no answer in time, a refused connection | `TimeoutError`, `ConnectionError` naming the path |
+| no answer in time, a refused connection | `TimeoutError`, `ConnectionError` naming the path, with `errno`, `strerror` and `filename` (the path as `str()` shows it) |
 
 An exception of the transport is never raised across the API and is never
 chained: the text of one can carry a URL or a header.
